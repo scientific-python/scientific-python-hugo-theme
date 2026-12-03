@@ -1,3 +1,40 @@
+# scientific-python-hugo-theme 0.24rc0
+
+We're happy to announce the release of scientific-python-hugo-theme 0.24rc0!
+
+## Bug Fixes
+
+- Update hugo-atom-layout to restore `utm_source` links ([#719](https://github.com/scientific-python/scientific-python-hugo-theme/pull/719)).
+- Update hugo-atom-layout to limit the home feed to main sections ([#720](https://github.com/scientific-python/scientific-python-hugo-theme/pull/720)).
+- Only add discourse link when configured ([#722](https://github.com/scientific-python/scientific-python-hugo-theme/pull/722)).
+
+## Documentation
+
+- Document cloning submodules recursively ([#717](https://github.com/scientific-python/scientific-python-hugo-theme/pull/717)).
+
+## Maintenance
+
+- Remove learn.scientific-python.org from Netlify preview build ([#727](https://github.com/scientific-python/scientific-python-hugo-theme/pull/727)).
+- Upgrade Mermaid to 12.2.0 ([#731](https://github.com/scientific-python/scientific-python-hugo-theme/pull/731)).
+
+## Contributors
+
+4 authors added to this release (alphabetically):
+
+- Agriya Khetarpal ([@agriyakhetarpal](https://github.com/agriyakhetarpal))
+- Inessa Pawson ([@InessaPawson](https://github.com/InessaPawson))
+- Jarrod Millman ([@jarrodmillman](https://github.com/jarrodmillman))
+- Stefan van der Walt ([@stefanv](https://github.com/stefanv))
+
+3 reviewers added to this release (alphabetically):
+
+- Agriya Khetarpal ([@agriyakhetarpal](https://github.com/agriyakhetarpal))
+- Jarrod Millman ([@jarrodmillman](https://github.com/jarrodmillman))
+- Stefan van der Walt ([@stefanv](https://github.com/stefanv))
+
+_These lists are automatically generated, and may not be complete or may contain
+duplicates._
+
 # scientific-python-hugo-theme 0.23
 
 We're happy to announce the release of scientific-python-hugo-theme 0.23!
