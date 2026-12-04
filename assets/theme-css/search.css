@@ -24,3 +24,81 @@
 .pagefind-ui__result-title > .pagefind-ui__result-link {
   color: unset !important;
 }
+
+button#search-button,
+button[aria-label*="Search"],
+.search-button,
+.navbar-search,
+#search-btn,
+nav button:has(svg) {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  padding: 6px 14px;
+  position: relative;
+  word-wrap: break-word;
+
+  background-clip: border-box;
+  background-color: var(--sd-color-card-background, #0d1117);
+  border: 1px solid var(--sd-color-card-border, #30363d);
+  border-radius: 8px;
+  color: var(--sd-color-card-text, #c9d1d9);
+
+  font-family: 'Fira Code', 'JetBrains Mono', monospace;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+button#search-button:hover,
+button[aria-label*="Search"]:hover,
+.search-button:hover,
+.navbar-search:hover,
+#search-btn:hover,
+nav button:has(svg):hover {
+  border-color: #58a6ff;
+  box-shadow: 0 0 12px rgba(88, 166, 255, 0.25);
+}
+
+button#search-button svg {
+  color: #58a6ff;
+  flex-shrink: 0;
+}
+
+.dev-search-label {
+  color: var(--sd-color-card-text, #8b949e);
+  user-select: none;
+}
+
+.dev-search-kbds {
+  border: 1px solid var(--sd-color-card-border, #30363d);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 11px;
+  color: #58a6ff;
+}
+
+/* Optional: matching search input styling */
+input[type="search"],
+input[placeholder*="Search"],
+.search-input {
+  background-color: var(--sd-color-card-background, #0d1117);
+  color: var(--sd-color-card-text, #e6edf3);
+  border: 1px solid var(--sd-color-card-border, #30363d);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-family: 'Fira Code', 'JetBrains Mono', monospace;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="search"]:focus,
+input[placeholder*="Search"]:focus,
+.search-input:focus {
+  border-color: #58a6ff;
+  box-shadow: 0 0 12px rgba(88, 166, 255, 0.25);
+}
