@@ -11,20 +11,30 @@ const pre_selector = "div.highlight pre";
 document.querySelectorAll(pre_selector).forEach(add_button_to);
 
 function add_button_to(element) {
-  div = document.createElement("div");
-  button = document.createElement("button");
+  const div = document.createElement("div");
+  const button = document.createElement("button");
+  button.type = "button";
+  button.setAttribute("aria-label", "Copy code");
   div.classList.add("copy-button");
   button.addEventListener("click", copy_content_of);
   div.append(button);
   element.prepend(div);
 }
 
-function copy_content_of(event) {
-  content = this.parentElement.parentElement.textContent + "\n";
-  navigator.clipboard.writeText(content).then(() => update_button(this));
+async function copy_content_of() {
+  const content = this.parentElement.parentElement.textContent + "\n";
+  try {
+    await navigator.clipboard.writeText(content);
+    update_button(this);
+  } catch {
+    this.title = "Copy failed. Try again";
+    this.setAttribute("aria-label", this.title);
+  }
 }
 
 function update_button(button, clicked_class = "clicked", timeout_ms = 2000) {
+  button.removeAttribute("title");
+  button.setAttribute("aria-label", "Copy code");
   button.classList.add(clicked_class);
   setTimeout(() => button.classList.remove(clicked_class), timeout_ms);
 }
