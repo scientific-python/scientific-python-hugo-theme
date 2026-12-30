@@ -11,11 +11,12 @@ div.literal-block-wrapper {
     font-size: 0.875em;
     left: 10px;
     position: relative;
-    visibility: hidden;
+    opacity: 0;
     z-index: 1;
   }
-  &:hover .copy-button {
-    visibility: visible;
+  &:hover .copy-button,
+  &:focus-within .copy-button {
+    opacity: 1;
   }
   & .chroma .copy-button button {
     // Fix alignment that the .chroma rules affect.
