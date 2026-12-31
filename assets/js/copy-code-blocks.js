@@ -16,27 +16,31 @@ function add_button_to(element) {
   button.type = "button";
   button.setAttribute("aria-label", "Copy code");
   div.classList.add("copy-button");
-  button.addEventListener("click", copy_content_of);
   div.append(button);
   element.prepend(div);
-}
 
-async function copy_content_of() {
-  const content = this.parentElement.parentElement.textContent + "\n";
-  try {
-    await navigator.clipboard.writeText(content);
-    update_button(this);
-  } catch {
-    this.title = "Copy failed. Try again";
-    this.setAttribute("aria-label", this.title);
-  }
-}
+  let latestAttempt = 0;
+  let resetTimer;
+  button.addEventListener("click", async () => {
+    const attempt = ++latestAttempt;
+    clearTimeout(resetTimer);
+    button.classList.remove("clicked");
+    button.removeAttribute("title");
+    button.setAttribute("aria-label", "Copy code");
 
-function update_button(button, clicked_class = "clicked", timeout_ms = 2000) {
-  button.removeAttribute("title");
-  button.setAttribute("aria-label", "Copy code");
-  button.classList.add(clicked_class);
-  setTimeout(() => button.classList.remove(clicked_class), timeout_ms);
+    try {
+      await navigator.clipboard.writeText(element.textContent + "\n");
+    } catch {
+      if (attempt !== latestAttempt) return;
+      button.title = "Copy failed. Try again";
+      button.setAttribute("aria-label", button.title);
+      return;
+    }
+
+    if (attempt !== latestAttempt) return;
+    button.classList.add("clicked");
+    resetTimer = setTimeout(() => button.classList.remove("clicked"), 2000);
+  });
 }
 
 // copy-code-blocks.js ends.
