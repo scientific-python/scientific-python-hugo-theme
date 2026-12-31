@@ -1,6 +1,7 @@
 .PHONY: doc-serve shortcode-docs netlify-preview preview-theme theme docs scipy main blog tools serve-dev
 .DEFAULT_GOAL := doc-serve
 
+THEMES_DIR ?= ../..
 GH_ORG = scientific-python
 TEAMS_DIR = doc/content/about
 TEAMS = theme-team
@@ -28,9 +29,9 @@ doc/content/shortcodes.md: $(wildcard layouts/shortcodes/*.html)
 serve-dev: doc-serve
 doc-serve: doc/content/shortcodes.md
 	(cd doc; \
-	hugo --themesDir="../.."; \
+	hugo --themesDir="$(THEMES_DIR)"; \
 	$(SEARCH); \
-	hugo --printI18nWarnings serve --themesDir="../.." --disableFastRender --poll 1000ms)
+	hugo --printI18nWarnings serve --themesDir="$(THEMES_DIR)" --disableFastRender --poll 1000ms)
 
 # -----------------------------------
 # The following is for use on netlify
@@ -47,13 +48,13 @@ preview-theme:
 	python tools/add_preview_links.py
 
 theme: doc/content/shortcodes.md
-	(cd doc ; hugo --themesDir="../.."; $(SEARCH))
+	(cd doc ; hugo --themesDir="$(THEMES_DIR)"; $(SEARCH))
 
 scipy:
 	rm -rf $@
 	git clone --depth 1 https://github.com/scipy/scipy.org $@
 	(cd $@ ; perl -pi -e 'print "relativeURLs: true\n" if $$. == 1' config.yaml)
-	(cd $@ ; hugo --themesDir="../..")
+	(cd $@ ; hugo --themesDir="$(THEMES_DIR)")
 
 main:
 	rm -rf $@
@@ -62,16 +63,16 @@ main:
 	(cd $@ ; pip install -q -r requirements.txt)
 	(cd $@ ; make calendars ; make core-project-json)
 	(cd $@ ; perl -pi -e 'print "relativeURLs: true\n" if $$. == 1' config.yaml)
-	(cd $@ ; hugo --themesDir="../..")
+	(cd $@ ; hugo --themesDir="$(THEMES_DIR)")
 
 blog:
 	rm -rf $@
 	git clone --depth 1 https://github.com/scientific-python/blog.scientific-python.org $@
 	(cd $@ ; perl -pi -e 'print "relativeURLs: true\n" if $$. == 1' config.yaml)
-	(cd $@ ; hugo --themesDir="../..")
+	(cd $@ ; hugo --themesDir="$(THEMES_DIR)")
 
 tools:
 	rm -rf $@
 	git clone --depth 1 https://github.com/scientific-python/tools.scientific-python.org $@
 	(cd $@ ; perl -pi -e 'print "relativeURLs: true\n" if $$. == 1' config.yaml)
-	(cd $@ ; hugo --themesDir="../..")
+	(cd $@ ; hugo --themesDir="$(THEMES_DIR)")
