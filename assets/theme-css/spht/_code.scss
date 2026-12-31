@@ -14,6 +14,11 @@ div.literal-block-wrapper {
     opacity: 0;
     z-index: 1;
   }
+  @media (hover: none) {
+    & .copy-button {
+      opacity: 1;
+    }
+  }
   &:hover .copy-button,
   &:focus-within .copy-button {
     opacity: 1;
