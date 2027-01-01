@@ -39,7 +39,11 @@ function add_button_to(element) {
 
     if (attempt !== latestAttempt) return;
     button.classList.add("clicked");
-    resetTimer = setTimeout(() => button.classList.remove("clicked"), 2000);
+    button.setAttribute("aria-label", "Copied");
+    resetTimer = setTimeout(() => {
+      button.classList.remove("clicked");
+      button.setAttribute("aria-label", "Copy code");
+    }, 2000);
   });
 }
 
