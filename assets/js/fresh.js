@@ -3,13 +3,34 @@ function whenReady() {
   const burgers = document.getElementsByClassName("navbar-burger");
   if (burgers) {
     Array.prototype.map.call(burgers, (burger) => {
-      burger.addEventListener("click", () => {
-        burger.classList.toggle("is-active");
+      const menu = document.getElementById(burger.getAttribute("data-target"));
+      if (!menu) return;
 
-        const menu_id = burger.getAttribute("data-target");
-        const menu = document.getElementById(menu_id);
-        menu.classList.toggle("is-active");
+      function setExpanded(expanded) {
+        burger.classList.toggle("is-active", expanded);
+        menu.classList.toggle("is-active", expanded);
+        burger.setAttribute("aria-expanded", expanded);
+      }
+
+      function closeOnEscape(event) {
+        if (
+          event.key !== "Escape" ||
+          event.defaultPrevented ||
+          !menu.classList.contains("is-active") ||
+          !burger.getClientRects().length
+        ) {
+          return;
+        }
+        event.preventDefault();
+        setExpanded(false);
+        burger.focus();
+      }
+
+      burger.addEventListener("click", () => {
+        setExpanded(!menu.classList.contains("is-active"));
       });
+      burger.addEventListener("keydown", closeOnEscape);
+      menu.addEventListener("keydown", closeOnEscape);
     });
   }
 
